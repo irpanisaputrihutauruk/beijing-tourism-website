@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beijing Tourism | 北京旅游小助手</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf7;
+            color: #352b30;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: #a22d4b;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 11px;
+            color: #88747c;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #51454b;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ad3452;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 570px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(48,20,29,0.82), rgba(48,20,29,0.25)),
+                url("https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1800&q=85");
+            background-position: center;
+            background-size: cover;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-small {
+            color: #f1c6ce;
+            letter-spacing: 4px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #f4c5d0;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #f4e9ec;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 27px;
+            background: #a52f4f;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #81233d;
+            transform: translateY(-2px);
+        }
+
+        /* SECTION */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading small {
+            color: #a52f4f;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            margin: 13px 0;
+            color: #392b30;
+        }
+
+        .section-heading p {
+            color: #817178;
+            line-height: 1.7;
+        }
+
+        /* DESTINATIONS */
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 22px rgba(63,35,45,0.07);
+            transition: 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .destination-image {
+            height: 190px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 65px;
+            background: linear-gradient(135deg, #f0d7dc, #e4dce9);
+        }
+
+        .destination-card:nth-child(2) .destination-image {
+            background: linear-gradient(135deg, #ead4bd, #f1e1d3);
+        }
+
+        .destination-card:nth-child(3) .destination-image {
+            background: linear-gradient(135deg, #e6d9eb, #f3dfe5);
+        }
+
+        .destination-card:nth-child(4) .destination-image {
+            background: linear-gradient(135deg, #dce8df, #f1e8d5);
+        }
+
+        .destination-card:nth-child(5) .destination-image {
+            background: linear-gradient(135deg, #e8d9cb, #eadce9);
+        }
+
+        .destination-card:nth-child(6) .destination-image {
+            background: linear-gradient(135deg, #d9e3ec, #e9d9dd);
+        }
+
+        .destination-info {
+            padding: 23px;
+        }
+
+        .destination-info h3 {
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .destination-info .chinese {
+            color: #a52f4f;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .destination-info p {
+            color: #817178;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: #f5edf0;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .about-content p {
+            color: #74636b;
+            line-height: 1.9;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        /* CHATBOT */
+        .chat-section {
+            text-align: center;
+        }
+
+        .chat-box {
+            max-width: 750px;
+            margin: auto;
+            background: #f7eff2;
+            padding: 40px 25px;
+            border-radius: 18px;
+        }
+
+        .chat-box h3 {
+            color: #a52f4f;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .chat-box p {
+            color: #75666c;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #39252e;
+            color: #eee0e5;
+            text-align: center;
+            padding: 30px 15px;
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #f1bdca;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .destination-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 17px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 500px;
+                padding: 75px 7%;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .destination-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">
+            北京旅游小助手
+            <span>BEIJING TOURISM GUIDE</span>
+        </div>
+
+        <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#destinations">Destinasi</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#chat">Chatbot</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-small">WELCOME TO BEIJING · 北京欢迎你</div>
+
+            <h1>
+                Jelajahi Pesona
+                <span>Beijing</span>
+            </h1>
+
+            <p>
+                Temukan keindahan sejarah, budaya, dan destinasi wisata
+                terbaik di ibu kota Tiongkok. Mulailah perjalananmu
+                mengenal Beijing bersama asisten wisata virtual kami.
+            </p>
+
+            <a href="#destinations" class="btn">
+                Jelajahi Destinasi →
+            </a>
+        </div>
+    </header>
+
+    <!-- DESTINATIONS -->
+    <section id="destinations">
+        <div class="section-heading">
+            <small>EXPLORE BEIJING</small>
+            <h2>Destinasi Wisata Populer</h2>
+            <p>六个值得探索的北京旅游景点</p>
+        </div>
+
+        <div class="destination-grid">
+
+            <div class="destination-card">
+                <div class="destination-image">🏯</div>
+                <div class="destination-info">
+                    <h3>Great Wall</h3>
+                    <div class="chinese">万里长城 · Wànlǐ Chángchéng</div>
+                    <p>Bangunan bersejarah yang menjadi salah satu
+                    simbol paling terkenal dari Tiongkok.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">🏛️</div>
+                <div class="destination-info">
+                    <h3>Forbidden City</h3>
+                    <div class="chinese">故宫 · Gùgōng</div>
+                    <p>Kompleks istana kekaisaran yang menyimpan
+                    sejarah panjang dinasti Tiongkok.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">🏮</div>
+                <div class="destination-info">
+                    <h3>Tiananmen Square</h3>
+                    <div class="chinese">天安门广场 · Tiān'ānmén Guǎngchǎng</div>
+                    <p>Salah satu kawasan ikonik Beijing yang
+                    memiliki nilai sejarah dan budaya.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">🌳</div>
+                <div class="destination-info">
+                    <h3>Summer Palace</h3>
+                    <div class="chinese">颐和园 · Yíhéyuán</div>
+                    <p>Taman kekaisaran yang terkenal dengan danau,
+                    taman, dan bangunan tradisionalnya.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">⛩️</div>
+                <div class="destination-info">
+                    <h3>Temple of Heaven</h3>
+                    <div class="chinese">天坛 · Tiāntán</div>
+                    <p>Kompleks bangunan bersejarah yang digunakan
+                    dalam upacara kekaisaran.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">🏟️</div>
+                <div class="destination-info">
+                    <h3>Bird's Nest</h3>
+                    <div class="chinese">鸟巢 · Niǎocháo</div>
+                    <p>Stadion nasional Beijing yang terkenal dengan
+                    desain arsitektur modernnya.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="section-heading">
+                <small>ABOUT OUR PROJECT</small>
+                <h2>Mengenal Beijing Lebih Dekat</h2>
+            </div>
+
+            <p>
+                Beijing merupakan ibu kota Tiongkok yang memiliki
+                kekayaan sejarah, budaya, dan arsitektur.
+                Melalui website ini, pengunjung dapat mengenal
+                berbagai destinasi wisata Beijing serta memperoleh
+                informasi melalui asisten wisata virtual berbahasa Mandarin.
+            </p>
+        </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <section class="chat-section" id="chat">
+        <div class="section-heading">
+            <small>VIRTUAL TOURISM ASSISTANT</small>
+            <h2>Butuh Informasi Wisata?</h2>
+            <p>需要旅游信息吗？</p>
+        </div>
+
+        <div class="chat-box">
+            <h3>北京旅游小助手</h3>
+            <p>
+                Tanyakan informasi tentang tempat wisata, makanan,
+                transportasi, penginapan, dan tips perjalanan di Beijing.
+                Klik ikon chatbot di pojok kanan bawah untuk memulai percakapan.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <strong>北京旅游小助手 · Beijing Tourism Assistant</strong>
+        <p>Explore Beijing, Discover Its Culture.</p>
+        <p>© 2026 Beijing Tourism Website. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="北京旅游小助手_Beijing_Tourism_Assistant"
+  agent-id="554481a9-0663-4cf8-a504-c1fee49b56b5"
+  language-code="zh-cn"
+></df-messenger>
+</body>
+</html>
